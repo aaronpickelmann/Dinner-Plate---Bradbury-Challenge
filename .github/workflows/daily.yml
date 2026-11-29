@@ -48,6 +48,10 @@ jobs:
       BRADBURY_TO_ADDRESS: ${{ secrets.BRADBURY_TO_ADDRESS }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Use the branch's newest commit, not the one from when this run was queued,
+          # so a run that waited behind another sees the state.json it just saved.
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v7
         with:
