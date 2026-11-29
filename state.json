@@ -1,6 +1,6 @@
 {
-  "day": 3,
-  "last_run_date": "2026-11-28",
+  "day": 4,
+  "last_run_date": "2026-11-29",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -97,28 +97,64 @@
       "url": "https://www.scriptslug.com/script/jumanji-1995",
       "day": 3,
       "date": "2026-11-28"
+    },
+    {
+      "category": "Short Story",
+      "service": "Clarkesworld",
+      "title": "Junk Hounds by Lavie Tidhar",
+      "url": "https://clarkesworldmagazine.com/tidhar_10_22/",
+      "day": 4,
+      "date": "2026-11-29"
+    },
+    {
+      "category": "Poem",
+      "service": "Poets.org",
+      "title": "Art and Nature",
+      "url": "https://poets.org/poem/art-and-nature",
+      "day": 4,
+      "date": "2026-11-29"
+    },
+    {
+      "category": "Essay",
+      "service": "Aeon",
+      "title": "The horse made the state",
+      "url": "https://aeon.co/essays/the-origins-of-the-state-are-not-agrarian-but-pastoralist",
+      "day": 4,
+      "date": "2026-11-29"
+    },
+    {
+      "category": "Screenplay",
+      "service": "IMSDb",
+      "title": "Bachelor Party",
+      "url": "https://imsdb.com/Movie%20Scripts/Bachelor%20Party%20Script.html",
+      "day": 4,
+      "date": "2026-11-29"
     }
   ],
   "service_history": {
     "Short Story": [
       "Uncanny Magazine",
       "Lightspeed",
-      "The Dark"
+      "The Dark",
+      "Clarkesworld"
     ],
     "Poem": [
       "Strange Horizons Poetry",
       "Strange Horizons Poetry",
-      "Poetry Daily"
+      "Poetry Daily",
+      "Poets.org"
     ],
     "Essay": [
       "Arts & Letters Daily",
       "Arts & Letters Daily",
-      "Psyche"
+      "Psyche",
+      "Aeon"
     ],
     "Screenplay": [
       "IMSDb",
       "Daily Script",
-      "Script Slug"
+      "Script Slug",
+      "IMSDb"
     ]
   },
   "message_history": [
@@ -133,7 +169,11 @@
     {
       "message": "The well doesn't refill itself. Drink deep.",
       "date": "2026-11-28"
+    },
+    {
+      "message": "Turn off the screen (after you tap these links). Time to read.",
+      "date": "2026-11-29"
     }
   ],
-  "scheduled_for": "2026-11-28T18:47-06:00"
+  "scheduled_for": "2026-11-29T17:30-06:00"
 }
