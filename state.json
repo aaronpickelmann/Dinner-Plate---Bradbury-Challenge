@@ -1,6 +1,6 @@
 {
-  "day": 2,
-  "last_run_date": "2026-11-27",
+  "day": 3,
+  "last_run_date": "2026-11-28",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -65,24 +65,60 @@
       "url": "https://www.dailyscript.com/scripts/House%20Of%201000%20Corpses.txt",
       "day": 2,
       "date": "2026-11-27"
+    },
+    {
+      "category": "Short Story",
+      "service": "The Dark",
+      "title": "With All Her Teeth",
+      "url": "https://www.thedarkmagazine.com/with-all-her-teeth/",
+      "day": 3,
+      "date": "2026-11-28"
+    },
+    {
+      "category": "Poem",
+      "service": "Poetry Daily",
+      "title": "After War News",
+      "url": "https://poems.com/poem/after-war-news/",
+      "day": 3,
+      "date": "2026-11-28"
+    },
+    {
+      "category": "Essay",
+      "service": "Psyche",
+      "title": "Why ‘patient influencers’ should come with a health warning",
+      "url": "https://psyche.co/ideas/why-patient-influencers-should-come-with-a-health-warning",
+      "day": 3,
+      "date": "2026-11-28"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Script Slug",
+      "title": "Jumanji (1995)",
+      "url": "https://www.scriptslug.com/script/jumanji-1995",
+      "day": 3,
+      "date": "2026-11-28"
     }
   ],
   "service_history": {
     "Short Story": [
       "Uncanny Magazine",
-      "Lightspeed"
+      "Lightspeed",
+      "The Dark"
     ],
     "Poem": [
       "Strange Horizons Poetry",
-      "Strange Horizons Poetry"
+      "Strange Horizons Poetry",
+      "Poetry Daily"
     ],
     "Essay": [
       "Arts & Letters Daily",
-      "Arts & Letters Daily"
+      "Arts & Letters Daily",
+      "Psyche"
     ],
     "Screenplay": [
       "IMSDb",
-      "Daily Script"
+      "Daily Script",
+      "Script Slug"
     ]
   },
   "message_history": [
@@ -93,6 +129,11 @@
     {
       "message": "Another night, another armful of words. Enjoy.",
       "date": "2026-11-27"
+    },
+    {
+      "message": "The well doesn't refill itself. Drink deep.",
+      "date": "2026-11-28"
     }
-  ]
+  ],
+  "scheduled_for": "2026-11-28T18:47-06:00"
 }
