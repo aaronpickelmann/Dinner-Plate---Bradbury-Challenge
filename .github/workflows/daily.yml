@@ -1,22 +1,25 @@
 name: Daily Bradbury text
 
+# What each run is called in the Actions list.
+run-name: >-
+  ${{ github.event_name == 'schedule' && 'Scheduled check' || format('Manual: {0}', inputs.mode) }}
+
 on:
   schedule:
-    # GitHub's scheduler is "best effort": runs can start late or be skipped when it's
-    # busy. So this tries every 20 minutes from 21:10 to 23:50 UTC. With --not-before
-    # 17:30 below, runs before 5:30 PM local skip, the first one at or after 5:30 sends,
-    # and the rest skip as "already sent today". Skipped runs take a few seconds and
-    # cost nothing on a public repo. UTC ignores daylight saving; this window covers
-    # 5:30 PM in both EST (22:30 UTC) and EDT (21:30 UTC).
-    # For another timezone, shift the hours (and BRADBURY_TIMEZONE below).
-    - cron: "10,30,50 21-23 * * *"
+    # GitHub often starts scheduled runs late (sometimes hours), so the timing of
+    # these runs doesn't matter: each one queues the NEXT reading with ntfy, which
+    # delivers it at exactly SEND_TIME. Runs every 3 hours so one is sure to happen;
+    # once the next reading is queued, the rest finish in seconds ("Nothing to do").
+    - cron: "17 */3 * * *"
   workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
     inputs:
       mode:
-        description: "dry-run = just show the text; send = really text it now"
+        description: >-
+          schedule = queue the next reading for SEND_TIME (what the automatic runs do);
+          dry-run = just preview it; send-now = send a new day immediately
         type: choice
-        options: [dry-run, send]
-        default: dry-run
+        options: [schedule, dry-run, send-now]
+        default: schedule
 
 permissions:
   contents: write            # lets the job commit state.json (day counter + reading log)
@@ -30,7 +33,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      BRADBURY_TIMEZONE: America/New_York
+      # Your timezone and delivery time. Timezone names:
+      # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+      BRADBURY_TIMEZONE: America/Chicago
+      SEND_TIME: "17:30"
       BRADBURY_DELIVERY_METHOD: ${{ vars.DELIVERY_METHOD || 'ntfy' }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
@@ -47,15 +53,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Pick tonight's reading and text it
+      - name: Pick the reading and send or schedule it
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            python bradbury.py --not-before 17:30
-          elif [ "${{ inputs.mode }}" = "send" ]; then
-            python bradbury.py
-          else
-            python bradbury.py --dry-run
-          fi
+          case "${{ inputs.mode || 'schedule' }}" in
+            dry-run)  python bradbury.py --dry-run --schedule-at "$SEND_TIME" ;;
+            send-now) python bradbury.py --force ;;
+            *)        python bradbury.py --schedule-at "$SEND_TIME" ;;
+          esac
 
       - name: Save the day counter and reading log
         run: |
@@ -65,6 +69,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing new to save."
           else
-            git commit -m "Log reading for $(TZ="$BRADBURY_TIMEZONE" date +%F)"
+            git commit -m "Reading log: Day $(python -c 'import json;print(json.load(open("state.json"))["day"])')"
+            git pull --rebase --quiet
             git push
           fi

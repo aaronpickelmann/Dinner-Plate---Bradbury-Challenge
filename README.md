@@ -47,12 +47,16 @@ IMSDb, Daily Script and Script Slug.
    viewing your public repo) can see them.
 
 5. **Set your timezone.** Open [`.github/workflows/daily.yml`](.github/workflows/daily.yml) and click the pencil icon.
-   Change `BRADBURY_TIMEZONE` ([list of names](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)),
-   and the two `cron` times, which are in UTC. The defaults send at 5:30 PM US Eastern.
+   Change `BRADBURY_TIMEZONE` ([list of names](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones))
+   and `SEND_TIME` (24-hour clock). The defaults deliver at 5:30 PM US Central.
 6. **Turn on Actions.** Forks start with Actions off: open the **Actions** tab and click the green button to enable them.
 7. **Test it.** Go to **Actions → Daily Bradbury text → Run workflow**:
-   - Choose `dry-run` to see the text in the log without sending it.
-   - Choose `send` to really text yourself.
+   - Choose `dry-run` to preview the next reading without sending it.
+   - Choose `schedule` to queue the next reading for `SEND_TIME`. This is what the automatic runs do.
+   - Choose `send-now` to send a new day immediately.
+
+   Click any finished run to see what it did: a banner says, for example, *"Day 3 scheduled - It will arrive
+   Sun Nov 29, 5:30 PM CST"*, and the full message is shown below it.
 
 That's it. It runs every evening on its own.
 
@@ -68,10 +72,10 @@ That's it. It runs every evening on its own.
 
 ## Things to know
 
-- **The run time isn't exact.** GitHub's scheduled runs can start late, or be skipped, when their servers are busy.
-  So the workflow tries every 20 minutes from 5:30 PM until about 7 PM, and the first try that runs sends.
-  The rest finish in seconds without sending. Runs before 5:30 show as quick successes too.
-  If nothing arrives, use **Run workflow → send**.
+- **Delivery is on time even though GitHub isn't.** GitHub often starts scheduled runs late, sometimes by hours.
+  So the workflow runs every 3 hours, and each run queues the *next* reading with ntfy, which delivers it at exactly
+  `SEND_TIME`. Once tomorrow's reading is queued, the other runs finish in seconds with *"Nothing to do"*.
+  Exact-time delivery only works with ntfy. With Twilio or email, the text goes out on the first run after `SEND_TIME`.
 - **Your reading log is public.** After each send, the workflow saves `state.json` back to the repo: day counter,
   everything you've been sent, and which messages were used. It contains no phone numbers or passwords.
 - **Already partway through the challenge?** After your first send, edit `"day"` in `state.json`.

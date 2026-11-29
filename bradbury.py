@@ -452,9 +452,10 @@ def send_email(cfg, text, day):
     log.info("Email sent")  # address deliberately not logged (Actions logs can be public)
 
 
-def send_ntfy(cfg, text, day):
+def send_ntfy(cfg, text, day, at=None):
     """Push notification via ntfy (https://ntfy.sh): free, no account. Anyone who knows
-    the topic name can read it, so treat the topic like a password."""
+    the topic name can read it, so treat the topic like a password.
+    `at` (a datetime) asks ntfy to hold the message and deliver it then (up to 3 days)."""
     topic = setting(cfg, "topic", "NTFY_TOPIC")
     server = (setting(cfg, "server", "NTFY_SERVER") or "https://ntfy.sh").rstrip("/")
     if topic and "://" in topic:
@@ -474,19 +475,34 @@ def send_ntfy(cfg, text, day):
                "Content-Type": "text/plain; charset=utf-8"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    if at is not None:
+        headers["At"] = str(int(at.timestamp()))
     req = urllib.request.Request(f"{server}/{urllib.parse.quote(topic)}",
                                  data=text.encode("utf-8"), method="POST", headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
-            log.info("ntfy accepted message: %s", json.load(resp).get("id"))
+            reply = json.load(resp)
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"ntfy error {e.code}: {e.read().decode(errors='replace')}")
+    log.info("ntfy accepted message %s", reply.get("id"))
+    if at is not None:
+        queued = reply.get("time")
+        if not queued or abs(int(queued) - int(at.timestamp())) > 60:
+            raise RuntimeError(f"ntfy didn't queue the message for {at.isoformat()} "
+                               f"(it reported time={queued}); it may have been sent now.")
+        log.info("ntfy will deliver it at %s", fmt_time(
+            dt.datetime.fromtimestamp(int(queued), at.tzinfo)))
 
 
-def deliver(config, text, day):
-    method = os.environ.get("BRADBURY_DELIVERY_METHOD") or config.get("delivery_method", "ntfy")
+def delivery_method(config):
+    return (os.environ.get("BRADBURY_DELIVERY_METHOD") or
+            config.get("delivery_method", "ntfy")).strip()
+
+
+def deliver(config, text, day, at=None):
+    method = delivery_method(config)
     if method == "ntfy":
-        send_ntfy(config.get("ntfy", {}), text, day)
+        send_ntfy(config.get("ntfy", {}), text, day, at)
     elif method == "twilio":
         send_twilio(config.get("twilio", {}), text)
     elif method == "email":
@@ -541,6 +557,8 @@ class _GitHubAnnotations(logging.Handler):
 
 
 def setup_logging():
+    if log.handlers:  # already set up (e.g. main() called twice in one process)
+        return
     fmt = logging.Formatter("%(asctime)s %(levelname)s %(message)s")
     log.setLevel(logging.INFO)
     fh = logging.FileHandler(LOG_FILE, encoding="utf-8")
@@ -554,17 +572,61 @@ def setup_logging():
         log.addHandler(gh)
 
 
+SCHEDULE_LEAD_MINUTES = 2  # don't try to queue a delivery that's only seconds away
+
+
+def fmt_time(t):
+    """'Sat Nov 29, 5:30 PM CST'"""
+    ampm = "AM" if t.hour < 12 else "PM"
+    return f"{t:%a %b} {t.day}, {t.hour % 12 or 12}:{t:%M} {ampm} {t.strftime('%Z')}".strip()
+
+
+def next_delivery(now, hhmm):
+    """The next HH:MM local time that's still (a couple of minutes) in the future."""
+    hh, mm = (int(x) for x in hhmm.split(":"))
+
+    def at(d):
+        return dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=now.tzinfo)
+
+    target = at(now.date())
+    if now > target - dt.timedelta(minutes=SCHEDULE_LEAD_MINUTES):
+        target = at(now.date() + dt.timedelta(days=1))
+    return target
+
+
+def _gh_escape(s, prop=False):
+    s = s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return s.replace(":", "%3A").replace(",", "%2C") if prop else s
+
+
+def report(title, detail, text=None):
+    """Log the outcome and, on GitHub Actions, show it on the run's page: a notice
+    banner plus a summary section (with the full message, if there is one)."""
+    log.info("%s - %s", title, detail)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"::notice title={_gh_escape(title, True)}::{_gh_escape(detail)}", flush=True)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        md = f"### {title}\n\n{detail}\n"
+        if text:
+            md += f"\n```\n{text}\n```\n"
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(md + "\n")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Bradbury Challenge daily reading texter")
     ap.add_argument("--dry-run", action="store_true",
                     help="pick pieces and print the text without sending or saving")
     ap.add_argument("--force", action="store_true",
-                    help="run even if today's text was already sent")
+                    help="send a new day right now, even if one was already sent/scheduled")
     ap.add_argument("--check-sources", action="store_true",
                     help="fetch every service and report how many pieces it returns")
+    ap.add_argument("--schedule-at", metavar="HH:MM",
+                    help="queue the next reading to arrive at this local time (ntfy holds "
+                         "it until then), so it doesn't matter when this script runs")
     ap.add_argument("--not-before", metavar="HH:MM",
-                    help="exit quietly if it's earlier than this local time "
-                         "(used by GitHub Actions to handle daylight saving)")
+                    help="exit quietly if it's earlier than this local time")
     args = ap.parse_args(argv)
 
     setup_logging()
@@ -577,16 +639,32 @@ def main(argv=None):
     state = load_state()
     now = local_now(config)
     today = now.date()
+    started = f"GitHub started this run {fmt_time(now)}." if os.environ.get(
+        "GITHUB_ACTIONS") == "true" else f"Ran {fmt_time(now)}."
 
-    if args.not_before and not args.dry_run:
-        hh, mm = (int(x) for x in args.not_before.split(":"))
+    deliver_at = None   # None = send immediately
+    target = today      # the date this reading is "for"
+    not_before = args.not_before
+    if args.schedule_at and not args.force:
+        if delivery_method(config) == "ntfy":
+            deliver_at = next_delivery(now, args.schedule_at)
+            target = deliver_at.date()
+        else:  # Twilio/email can't be queued ahead, so send once it's time
+            not_before = args.schedule_at
+
+    if not_before and not (args.dry_run or args.force):
+        hh, mm = (int(x) for x in not_before.split(":"))
         if (now.hour, now.minute) < (hh, mm):
-            log.info("It's %s local time, before %s; not sending yet.",
-                     now.strftime("%H:%M"), args.not_before)
+            report("Waiting", f"It's before {not_before}; nothing sent yet. {started}")
             return 0
 
-    if state["last_run_date"] == today.isoformat() and not (args.force or args.dry_run):
-        log.info("Day %d was already sent today; use --force to send another.", state["day"])
+    last = state["last_run_date"]
+    if last and last >= target.isoformat() and not (args.force or args.dry_run):
+        when = state.get("scheduled_for") or last
+        if when and "T" in when:
+            when = fmt_time(dt.datetime.fromisoformat(when).astimezone(now.tzinfo))
+        report(f"Nothing to do - Day {state['day']} is already set",
+               f"Day {state['day']} is scheduled or sent for {when}. {started}")
         return 0
 
     rng = random.SystemRandom()
@@ -599,33 +677,42 @@ def main(argv=None):
         return 1
 
     day = state["day"] + 1
-    preset = choose_message(messages, state["message_history"], today, rng, cooldown)
+    preset = choose_message(messages, state["message_history"], target, rng, cooldown)
     text = build_text(day, preset, picks)
     print(text)
+    plan = f"arrive {fmt_time(deliver_at)}" if deliver_at else "send right away"
 
     if args.dry_run:
         print("\n(dry run: nothing sent, state not saved)")
+        report("Dry run - nothing sent", f"Preview of Day {day}. A real run would {plan}. "
+               f"{started}", text)
         return 0
 
     try:
-        deliver(config, text, day)
+        deliver(config, text, day, at=deliver_at)
     except Exception as e:
-        log.error("Sending failed, state unchanged so tomorrow's run retries: %s", e)
+        log.error("Sending failed, state unchanged so the next run retries: %s", e)
         return 1
 
-    # Only record the day once the text actually went out.
+    # Only record the day once ntfy/Twilio/email accepted it.
     for p in picks:
         hist = state["service_history"].setdefault(p["category"], [])
         hist.append(p["service"])
         del hist[:-30]
         if p["url"]:
-            state["used_pieces"].append({**p, "day": day, "date": today.isoformat()})
-    state["message_history"].append({"message": preset, "date": today.isoformat()})
+            state["used_pieces"].append({**p, "day": day, "date": target.isoformat()})
+    state["message_history"].append({"message": preset, "date": target.isoformat()})
     state["message_history"] = state["message_history"][-500:]
     state["day"] = day
-    state["last_run_date"] = today.isoformat()
+    # max(): a manual send-now must not "un-schedule" a reading already queued for tomorrow.
+    state["last_run_date"] = max(filter(None, [last, target.isoformat()]))
+    if not last or target.isoformat() >= last:
+        state["scheduled_for"] = (deliver_at or now).isoformat(timespec="minutes")
     save_json_atomic(STATE_FILE, state)
-    log.info("Day %d sent and saved.", day)
+    if deliver_at:
+        report(f"Day {day} scheduled", f"It will arrive {fmt_time(deliver_at)}. {started}", text)
+    else:
+        report(f"Day {day} sent", f"Sent {fmt_time(now)}.", text)
     return 0
 
 
