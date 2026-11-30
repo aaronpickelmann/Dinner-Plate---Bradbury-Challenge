@@ -1,6 +1,6 @@
 {
-  "day": 4,
-  "last_run_date": "2026-11-29",
+  "day": 5,
+  "last_run_date": "2026-11-30",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -129,6 +129,38 @@
       "url": "https://imsdb.com/Movie%20Scripts/Bachelor%20Party%20Script.html",
       "day": 4,
       "date": "2026-11-29"
+    },
+    {
+      "category": "Short Story",
+      "service": "The Dark",
+      "title": "See How We Shine",
+      "url": "https://www.thedarkmagazine.com/see-how-we-shine/",
+      "day": 5,
+      "date": "2026-11-30"
+    },
+    {
+      "category": "Poem",
+      "service": "Poetry Daily",
+      "title": "Delay Figure (excerpt)",
+      "url": "https://poems.com/poem/delay-figure-excerpt/",
+      "day": 5,
+      "date": "2026-11-30"
+    },
+    {
+      "category": "Essay",
+      "service": "Substack",
+      "title": "Blog Jamboree 2026: The Winners",
+      "url": "https://www.experimental-history.com/p/blog-jamboree-2026-the-winners",
+      "day": 5,
+      "date": "2026-11-30"
+    },
+    {
+      "category": "Screenplay",
+      "service": "IMSDb",
+      "title": "The Wizard of Oz",
+      "url": "https://imsdb.com/Movie%20Scripts/Wizard%20of%20Oz,%20The%20Script.html",
+      "day": 5,
+      "date": "2026-11-30"
     }
   ],
   "service_history": {
@@ -136,24 +168,28 @@
       "Uncanny Magazine",
       "Lightspeed",
       "The Dark",
-      "Clarkesworld"
+      "Clarkesworld",
+      "The Dark"
     ],
     "Poem": [
       "Strange Horizons Poetry",
       "Strange Horizons Poetry",
       "Poetry Daily",
-      "Poets.org"
+      "Poets.org",
+      "Poetry Daily"
     ],
     "Essay": [
       "Arts & Letters Daily",
       "Arts & Letters Daily",
       "Psyche",
-      "Aeon"
+      "Aeon",
+      "Substack"
     ],
     "Screenplay": [
       "IMSDb",
       "Daily Script",
       "Script Slug",
+      "IMSDb",
       "IMSDb"
     ]
   },
@@ -173,7 +209,11 @@
     {
       "message": "Turn off the screen (after you tap these links). Time to read.",
       "date": "2026-11-29"
+    },
+    {
+      "message": "Pour yourself something warm. Tonight's reading is served.",
+      "date": "2026-11-30"
     }
   ],
-  "scheduled_for": "2026-11-29T17:30-06:00"
+  "scheduled_for": "2026-11-30T17:30-06:00"
 }
