@@ -1,6 +1,6 @@
 {
-  "day": 7,
-  "last_run_date": "2026-12-02",
+  "day": 8,
+  "last_run_date": "2026-12-03",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -225,6 +225,38 @@
       "url": "https://imsdb.com/Movie%20Scripts/Bean%20Script.html",
       "day": 7,
       "date": "2026-12-02"
+    },
+    {
+      "category": "Short Story",
+      "service": "The Dark",
+      "title": "The Grit Born",
+      "url": "https://www.thedarkmagazine.com/the-grit-born/",
+      "day": 8,
+      "date": "2026-12-03"
+    },
+    {
+      "category": "Poem",
+      "service": "Poetry Daily",
+      "title": "If I Could Write You a Happier Ending",
+      "url": "https://poems.com/poem/if-i-could-write-you-a-happier-ending/",
+      "day": 8,
+      "date": "2026-12-03"
+    },
+    {
+      "category": "Essay",
+      "service": "Substack",
+      "title": "There is no epidemic of loneliness, but there is an epidemic of scurvy",
+      "url": "https://www.experimental-history.com/p/there-is-no-epidemic-of-loneliness",
+      "day": 8,
+      "date": "2026-12-03"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Daily Script",
+      "title": "Kafka",
+      "url": "https://www.dailyscript.com/scripts/kafka.html",
+      "day": 8,
+      "date": "2026-12-03"
     }
   ],
   "service_history": {
@@ -235,7 +267,8 @@
       "Clarkesworld",
       "The Dark",
       "Uncanny Magazine",
-      "Beneath Ceaseless Skies"
+      "Beneath Ceaseless Skies",
+      "The Dark"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -244,6 +277,7 @@
       "Poets.org",
       "Poetry Daily",
       "Poets.org",
+      "Poetry Daily",
       "Poetry Daily"
     ],
     "Essay": [
@@ -253,7 +287,8 @@
       "Aeon",
       "Substack",
       "Arts & Letters Daily",
-      "Aeon"
+      "Aeon",
+      "Substack"
     ],
     "Screenplay": [
       "IMSDb",
@@ -262,7 +297,8 @@
       "IMSDb",
       "IMSDb",
       "Script Slug",
-      "IMSDb"
+      "IMSDb",
+      "Daily Script"
     ]
   },
   "message_history": [
@@ -293,7 +329,11 @@
     {
       "message": "Fill your head with metaphors. Some of them will stick.",
       "date": "2026-12-02"
+    },
+    {
+      "message": "Feed the muse. She's hungry and she likes variety.",
+      "date": "2026-12-03"
     }
   ],
-  "scheduled_for": "2026-12-02T17:30-06:00"
+  "scheduled_for": "2026-12-03T17:30-06:00"
 }
