@@ -1,6 +1,6 @@
 {
-  "day": 8,
-  "last_run_date": "2026-12-03",
+  "day": 9,
+  "last_run_date": "2026-12-04",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -257,6 +257,38 @@
       "url": "https://www.dailyscript.com/scripts/kafka.html",
       "day": 8,
       "date": "2026-12-03"
+    },
+    {
+      "category": "Short Story",
+      "service": "Beneath Ceaseless Skies",
+      "title": "Hold a Candle to The Devil",
+      "url": "https://beneath-ceaseless-skies.com/stories/hold-a-candle-to-the-devil/",
+      "day": 9,
+      "date": "2026-12-04"
+    },
+    {
+      "category": "Poem",
+      "service": "Poets.org",
+      "title": "Former Barn Lot",
+      "url": "https://poets.org/poem/former-barn-lot",
+      "day": 9,
+      "date": "2026-12-04"
+    },
+    {
+      "category": "Essay",
+      "service": "Substack",
+      "title": "Don’t Monetize Me, Bro!",
+      "url": "https://www.honest-broker.com/p/dont-monetize-me-bro",
+      "day": 9,
+      "date": "2026-12-04"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Script Slug",
+      "title": "Underworld (2003)",
+      "url": "https://www.scriptslug.com/script/underworld-2003",
+      "day": 9,
+      "date": "2026-12-04"
     }
   ],
   "service_history": {
@@ -268,7 +300,8 @@
       "The Dark",
       "Uncanny Magazine",
       "Beneath Ceaseless Skies",
-      "The Dark"
+      "The Dark",
+      "Beneath Ceaseless Skies"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -278,7 +311,8 @@
       "Poetry Daily",
       "Poets.org",
       "Poetry Daily",
-      "Poetry Daily"
+      "Poetry Daily",
+      "Poets.org"
     ],
     "Essay": [
       "Arts & Letters Daily",
@@ -288,6 +322,7 @@
       "Substack",
       "Arts & Letters Daily",
       "Aeon",
+      "Substack",
       "Substack"
     ],
     "Screenplay": [
@@ -298,7 +333,8 @@
       "IMSDb",
       "Script Slug",
       "IMSDb",
-      "Daily Script"
+      "Daily Script",
+      "Script Slug"
     ]
   },
   "message_history": [
@@ -333,7 +369,11 @@
     {
       "message": "Feed the muse. She's hungry and she likes variety.",
       "date": "2026-12-03"
+    },
+    {
+      "message": "Read something that scares you, something that moves you, something that argues with you.",
+      "date": "2026-12-04"
     }
   ],
-  "scheduled_for": "2026-12-03T17:30-06:00"
+  "scheduled_for": "2026-12-04T17:30-06:00"
 }
