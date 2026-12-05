@@ -1,6 +1,6 @@
 {
-  "day": 9,
-  "last_run_date": "2026-12-04",
+  "day": 10,
+  "last_run_date": "2026-12-05",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -289,6 +289,38 @@
       "url": "https://www.scriptslug.com/script/underworld-2003",
       "day": 9,
       "date": "2026-12-04"
+    },
+    {
+      "category": "Short Story",
+      "service": "Clarkesworld",
+      "title": "Bodyhoppers by Rocío Vega, translated by Sue Burke",
+      "url": "https://clarkesworldmagazine.com/vega_02_25/",
+      "day": 10,
+      "date": "2026-12-05"
+    },
+    {
+      "category": "Poem",
+      "service": "Strange Horizons Poetry",
+      "title": "ode to Dwight Frye",
+      "url": "https://strangehorizons.com/wordpress/poetry/ode-to-dwight-frye/",
+      "day": 10,
+      "date": "2026-12-05"
+    },
+    {
+      "category": "Essay",
+      "service": "Aeon",
+      "title": "My grandmother was a seal",
+      "url": "https://aeon.co/essays/do-you-have-a-selkie-or-a-seal-in-the-family",
+      "day": 10,
+      "date": "2026-12-05"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Script Slug",
+      "title": "Dying for Sex 101 Good Value Diet Soda (2025)",
+      "url": "https://www.scriptslug.com/script/dying-for-sex-101-good-value-diet-soda-2025",
+      "day": 10,
+      "date": "2026-12-05"
     }
   ],
   "service_history": {
@@ -301,7 +333,8 @@
       "Uncanny Magazine",
       "Beneath Ceaseless Skies",
       "The Dark",
-      "Beneath Ceaseless Skies"
+      "Beneath Ceaseless Skies",
+      "Clarkesworld"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -312,7 +345,8 @@
       "Poets.org",
       "Poetry Daily",
       "Poetry Daily",
-      "Poets.org"
+      "Poets.org",
+      "Strange Horizons Poetry"
     ],
     "Essay": [
       "Arts & Letters Daily",
@@ -323,7 +357,8 @@
       "Arts & Letters Daily",
       "Aeon",
       "Substack",
-      "Substack"
+      "Substack",
+      "Aeon"
     ],
     "Screenplay": [
       "IMSDb",
@@ -334,6 +369,7 @@
       "Script Slug",
       "IMSDb",
       "Daily Script",
+      "Script Slug",
       "Script Slug"
     ]
   },
@@ -373,7 +409,11 @@
     {
       "message": "Read something that scares you, something that moves you, something that argues with you.",
       "date": "2026-12-04"
+    },
+    {
+      "message": "Stuff your head with good things tonight. Here's the menu.",
+      "date": "2026-12-05"
     }
   ],
-  "scheduled_for": "2026-12-04T17:30-06:00"
+  "scheduled_for": "2026-12-05T17:30-06:00"
 }
