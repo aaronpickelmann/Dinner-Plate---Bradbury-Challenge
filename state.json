@@ -1,6 +1,6 @@
 {
-  "day": 10,
-  "last_run_date": "2026-12-05",
+  "day": 11,
+  "last_run_date": "2026-12-06",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -321,6 +321,38 @@
       "url": "https://www.scriptslug.com/script/dying-for-sex-101-good-value-diet-soda-2025",
       "day": 10,
       "date": "2026-12-05"
+    },
+    {
+      "category": "Short Story",
+      "service": "Beneath Ceaseless Skies",
+      "title": "Luck Fish",
+      "url": "https://beneath-ceaseless-skies.com/stories/luck-fish/",
+      "day": 11,
+      "date": "2026-12-06"
+    },
+    {
+      "category": "Poem",
+      "service": "Poets.org",
+      "title": "Return of the Woolly Mammoth",
+      "url": "https://poets.org/poem/return-woolly-mammoth",
+      "day": 11,
+      "date": "2026-12-06"
+    },
+    {
+      "category": "Essay",
+      "service": "Paul Graham",
+      "title": "Schlep Blindness",
+      "url": "http://www.paulgraham.com/schlep.html",
+      "day": 11,
+      "date": "2026-12-06"
+    },
+    {
+      "category": "Screenplay",
+      "service": "IMSDb",
+      "title": "Twilight: New Moon",
+      "url": "https://imsdb.com/Movie%20Scripts/Twilight:%20New%20Moon%20Script.html",
+      "day": 11,
+      "date": "2026-12-06"
     }
   ],
   "service_history": {
@@ -334,7 +366,8 @@
       "Beneath Ceaseless Skies",
       "The Dark",
       "Beneath Ceaseless Skies",
-      "Clarkesworld"
+      "Clarkesworld",
+      "Beneath Ceaseless Skies"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -346,7 +379,8 @@
       "Poetry Daily",
       "Poetry Daily",
       "Poets.org",
-      "Strange Horizons Poetry"
+      "Strange Horizons Poetry",
+      "Poets.org"
     ],
     "Essay": [
       "Arts & Letters Daily",
@@ -358,7 +392,8 @@
       "Aeon",
       "Substack",
       "Substack",
-      "Aeon"
+      "Aeon",
+      "Paul Graham"
     ],
     "Screenplay": [
       "IMSDb",
@@ -370,7 +405,8 @@
       "IMSDb",
       "Daily Script",
       "Script Slug",
-      "Script Slug"
+      "Script Slug",
+      "IMSDb"
     ]
   },
   "message_history": [
@@ -413,7 +449,11 @@
     {
       "message": "Stuff your head with good things tonight. Here's the menu.",
       "date": "2026-12-05"
+    },
+    {
+      "message": "Writers read. You're a writer. Here's your reading.",
+      "date": "2026-12-06"
     }
   ],
-  "scheduled_for": "2026-12-05T17:30-06:00"
+  "scheduled_for": "2026-12-06T17:30-06:00"
 }
