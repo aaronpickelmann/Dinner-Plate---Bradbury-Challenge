@@ -1,6 +1,6 @@
 {
-  "day": 11,
-  "last_run_date": "2026-12-06",
+  "day": 12,
+  "last_run_date": "2026-12-07",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -353,6 +353,38 @@
       "url": "https://imsdb.com/Movie%20Scripts/Twilight:%20New%20Moon%20Script.html",
       "day": 11,
       "date": "2026-12-06"
+    },
+    {
+      "category": "Short Story",
+      "service": "Clarkesworld",
+      "title": "Morrigan in Shadow by Seth Dickinson",
+      "url": "https://clarkesworldmagazine.com/dickinson_12_15/",
+      "day": 12,
+      "date": "2026-12-07"
+    },
+    {
+      "category": "Poem",
+      "service": "Poetry Daily",
+      "title": "In Western Massachusetts",
+      "url": "https://poems.com/poem/in-western-massachusetts/",
+      "day": 12,
+      "date": "2026-12-07"
+    },
+    {
+      "category": "Essay",
+      "service": "Paul Graham",
+      "title": "What I Worked On",
+      "url": "http://www.paulgraham.com/worked.html",
+      "day": 12,
+      "date": "2026-12-07"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Daily Script",
+      "title": "Being There",
+      "url": "https://www.dailyscript.com/scripts/being_there_12_16_78.html",
+      "day": 12,
+      "date": "2026-12-07"
     }
   ],
   "service_history": {
@@ -367,7 +399,8 @@
       "The Dark",
       "Beneath Ceaseless Skies",
       "Clarkesworld",
-      "Beneath Ceaseless Skies"
+      "Beneath Ceaseless Skies",
+      "Clarkesworld"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -380,7 +413,8 @@
       "Poetry Daily",
       "Poets.org",
       "Strange Horizons Poetry",
-      "Poets.org"
+      "Poets.org",
+      "Poetry Daily"
     ],
     "Essay": [
       "Arts & Letters Daily",
@@ -393,6 +427,7 @@
       "Substack",
       "Substack",
       "Aeon",
+      "Paul Graham",
       "Paul Graham"
     ],
     "Screenplay": [
@@ -406,7 +441,8 @@
       "Daily Script",
       "Script Slug",
       "Script Slug",
-      "IMSDb"
+      "IMSDb",
+      "Daily Script"
     ]
   },
   "message_history": [
@@ -453,7 +489,11 @@
     {
       "message": "Writers read. You're a writer. Here's your reading.",
       "date": "2026-12-06"
+    },
+    {
+      "message": "Read a story, a poem, an essay and a script. Then go write something nobody else could.",
+      "date": "2026-12-07"
     }
   ],
-  "scheduled_for": "2026-12-06T17:30-06:00"
+  "scheduled_for": "2026-12-07T17:30-06:00"
 }
