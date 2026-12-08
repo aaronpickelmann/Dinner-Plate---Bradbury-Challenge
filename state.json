@@ -1,6 +1,6 @@
 {
-  "day": 13,
-  "last_run_date": "2026-12-08",
+  "day": 14,
+  "last_run_date": "2026-12-09",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -417,6 +417,38 @@
       "url": "https://www.scriptslug.com/script/will-trent-101-pilot-2023",
       "day": 13,
       "date": "2026-12-08"
+    },
+    {
+      "category": "Short Story",
+      "service": "Uncanny Magazine",
+      "title": "And For My Next Trick, I Have Disappeared",
+      "url": "https://www.uncannymagazine.com/article/and-for-my-next-trick-i-have-disappeared/",
+      "day": 14,
+      "date": "2026-12-09"
+    },
+    {
+      "category": "Poem",
+      "service": "Strange Horizons Poetry",
+      "title": "The day after we saved the city",
+      "url": "https://strangehorizons.com/wordpress/poetry/the-day-after-we-saved-the-city/",
+      "day": 14,
+      "date": "2026-12-09"
+    },
+    {
+      "category": "Essay",
+      "service": "Paul Graham",
+      "title": "The Island Test",
+      "url": "http://www.paulgraham.com/island.html",
+      "day": 14,
+      "date": "2026-12-09"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Script Slug",
+      "title": "Game Night (2018)",
+      "url": "https://www.scriptslug.com/script/game-night-2018",
+      "day": 14,
+      "date": "2026-12-09"
     }
   ],
   "service_history": {
@@ -433,6 +465,7 @@
       "Clarkesworld",
       "Beneath Ceaseless Skies",
       "Clarkesworld",
+      "Uncanny Magazine",
       "Uncanny Magazine"
     ],
     "Poem": [
@@ -448,7 +481,8 @@
       "Strange Horizons Poetry",
       "Poets.org",
       "Poetry Daily",
-      "Poetry Daily"
+      "Poetry Daily",
+      "Strange Horizons Poetry"
     ],
     "Essay": [
       "Arts & Letters Daily",
@@ -463,7 +497,8 @@
       "Aeon",
       "Paul Graham",
       "Paul Graham",
-      "Psyche"
+      "Psyche",
+      "Paul Graham"
     ],
     "Screenplay": [
       "IMSDb",
@@ -478,6 +513,7 @@
       "Script Slug",
       "IMSDb",
       "Daily Script",
+      "Script Slug",
       "Script Slug"
     ]
   },
@@ -533,7 +569,11 @@
     {
       "message": "Keep the streak alive. Tonight's pages are waiting.",
       "date": "2026-12-08"
+    },
+    {
+      "message": "Read like a writer tonight: notice how each of these is built.",
+      "date": "2026-12-09"
     }
   ],
-  "scheduled_for": "2026-12-08T17:30-06:00"
+  "scheduled_for": "2026-12-09T17:30-06:00"
 }
