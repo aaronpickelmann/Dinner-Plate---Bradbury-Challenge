@@ -1,6 +1,6 @@
 {
-  "day": 12,
-  "last_run_date": "2026-12-07",
+  "day": 13,
+  "last_run_date": "2026-12-08",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -385,6 +385,38 @@
       "url": "https://www.dailyscript.com/scripts/being_there_12_16_78.html",
       "day": 12,
       "date": "2026-12-07"
+    },
+    {
+      "category": "Short Story",
+      "service": "Uncanny Magazine",
+      "title": "The Haunting of Her Body",
+      "url": "https://www.uncannymagazine.com/article/the-haunting-of-her-body/",
+      "day": 13,
+      "date": "2026-12-08"
+    },
+    {
+      "category": "Poem",
+      "service": "Poetry Daily",
+      "title": "Husband Paraphrase",
+      "url": "https://poems.com/poem/husband-paraphrase/",
+      "day": 13,
+      "date": "2026-12-08"
+    },
+    {
+      "category": "Essay",
+      "service": "Psyche",
+      "title": "The cultural rules that define us take shape in our homes",
+      "url": "https://psyche.co/ideas/the-cultural-rules-that-define-us-take-shape-in-our-homes",
+      "day": 13,
+      "date": "2026-12-08"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Script Slug",
+      "title": "Will Trent 101 Pilot (2023)",
+      "url": "https://www.scriptslug.com/script/will-trent-101-pilot-2023",
+      "day": 13,
+      "date": "2026-12-08"
     }
   ],
   "service_history": {
@@ -400,7 +432,8 @@
       "Beneath Ceaseless Skies",
       "Clarkesworld",
       "Beneath Ceaseless Skies",
-      "Clarkesworld"
+      "Clarkesworld",
+      "Uncanny Magazine"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -414,6 +447,7 @@
       "Poets.org",
       "Strange Horizons Poetry",
       "Poets.org",
+      "Poetry Daily",
       "Poetry Daily"
     ],
     "Essay": [
@@ -428,7 +462,8 @@
       "Substack",
       "Aeon",
       "Paul Graham",
-      "Paul Graham"
+      "Paul Graham",
+      "Psyche"
     ],
     "Screenplay": [
       "IMSDb",
@@ -442,7 +477,8 @@
       "Script Slug",
       "Script Slug",
       "IMSDb",
-      "Daily Script"
+      "Daily Script",
+      "Script Slug"
     ]
   },
   "message_history": [
@@ -493,7 +529,11 @@
     {
       "message": "Read a story, a poem, an essay and a script. Then go write something nobody else could.",
       "date": "2026-12-07"
+    },
+    {
+      "message": "Keep the streak alive. Tonight's pages are waiting.",
+      "date": "2026-12-08"
     }
   ],
-  "scheduled_for": "2026-12-07T17:30-06:00"
+  "scheduled_for": "2026-12-08T17:30-06:00"
 }
