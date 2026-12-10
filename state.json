@@ -1,6 +1,6 @@
 {
-  "day": 14,
-  "last_run_date": "2026-12-09",
+  "day": 15,
+  "last_run_date": "2026-12-10",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -449,6 +449,38 @@
       "url": "https://www.scriptslug.com/script/game-night-2018",
       "day": 14,
       "date": "2026-12-09"
+    },
+    {
+      "category": "Short Story",
+      "service": "Strange Horizons",
+      "title": "Utrechtenaar (Part 1 of 2)",
+      "url": "https://strangehorizons.com/wordpress/fiction/utrechtenaar-part-1-of-2/",
+      "day": 15,
+      "date": "2026-12-10"
+    },
+    {
+      "category": "Poem",
+      "service": "Strange Horizons Poetry",
+      "title": "Parchment People",
+      "url": "https://strangehorizons.com/wordpress/poetry/parchment-people/",
+      "day": 15,
+      "date": "2026-12-10"
+    },
+    {
+      "category": "Essay",
+      "service": "Psyche",
+      "title": "What an ancient Chinese parable tells us about caring well",
+      "url": "https://psyche.co/ideas/what-an-ancient-chinese-parable-tells-us-about-caring-well",
+      "day": 15,
+      "date": "2026-12-10"
+    },
+    {
+      "category": "Screenplay",
+      "service": "IMSDb",
+      "title": "The Rocky Horror Picture Show",
+      "url": "https://imsdb.com/Movie%20Scripts/Rocky%20Horror%20Picture%20Show,%20The%20Script.html",
+      "day": 15,
+      "date": "2026-12-10"
     }
   ],
   "service_history": {
@@ -466,7 +498,8 @@
       "Beneath Ceaseless Skies",
       "Clarkesworld",
       "Uncanny Magazine",
-      "Uncanny Magazine"
+      "Uncanny Magazine",
+      "Strange Horizons"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -482,6 +515,7 @@
       "Poets.org",
       "Poetry Daily",
       "Poetry Daily",
+      "Strange Horizons Poetry",
       "Strange Horizons Poetry"
     ],
     "Essay": [
@@ -498,7 +532,8 @@
       "Paul Graham",
       "Paul Graham",
       "Psyche",
-      "Paul Graham"
+      "Paul Graham",
+      "Psyche"
     ],
     "Screenplay": [
       "IMSDb",
@@ -514,7 +549,8 @@
       "IMSDb",
       "Daily Script",
       "Script Slug",
-      "Script Slug"
+      "Script Slug",
+      "IMSDb"
     ]
   },
   "message_history": [
@@ -573,7 +609,11 @@
     {
       "message": "Read like a writer tonight: notice how each of these is built.",
       "date": "2026-12-09"
+    },
+    {
+      "message": "One more brick in the wall of your imagination.",
+      "date": "2026-12-10"
     }
   ],
-  "scheduled_for": "2026-12-09T17:30-06:00"
+  "scheduled_for": "2026-12-10T17:30-06:00"
 }
