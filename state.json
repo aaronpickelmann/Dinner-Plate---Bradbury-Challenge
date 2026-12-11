@@ -1,6 +1,6 @@
 {
-  "day": 15,
-  "last_run_date": "2026-12-10",
+  "day": 16,
+  "last_run_date": "2026-12-11",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -481,6 +481,38 @@
       "url": "https://imsdb.com/Movie%20Scripts/Rocky%20Horror%20Picture%20Show,%20The%20Script.html",
       "day": 15,
       "date": "2026-12-10"
+    },
+    {
+      "category": "Short Story",
+      "service": "Uncanny Magazine",
+      "title": "This Story Does Not Exist",
+      "url": "https://www.uncannymagazine.com/article/this-story-does-not-exist/",
+      "day": 16,
+      "date": "2026-12-11"
+    },
+    {
+      "category": "Poem",
+      "service": "Poetry Daily",
+      "title": "Estefelé / Toward Evening",
+      "url": "https://poems.com/poem/estefele-toward-evening/",
+      "day": 16,
+      "date": "2026-12-11"
+    },
+    {
+      "category": "Essay",
+      "service": "Aeon",
+      "title": "Should women be kings?",
+      "url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well",
+      "day": 16,
+      "date": "2026-12-11"
+    },
+    {
+      "category": "Screenplay",
+      "service": "Script Slug",
+      "title": "Fantastic Beasts the Secrets of Dumbledore (2022)",
+      "url": "https://www.scriptslug.com/script/fantastic-beasts-the-secrets-of-dumbledore-2022",
+      "day": 16,
+      "date": "2026-12-11"
     }
   ],
   "service_history": {
@@ -499,7 +531,8 @@
       "Clarkesworld",
       "Uncanny Magazine",
       "Uncanny Magazine",
-      "Strange Horizons"
+      "Strange Horizons",
+      "Uncanny Magazine"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -516,7 +549,8 @@
       "Poetry Daily",
       "Poetry Daily",
       "Strange Horizons Poetry",
-      "Strange Horizons Poetry"
+      "Strange Horizons Poetry",
+      "Poetry Daily"
     ],
     "Essay": [
       "Arts & Letters Daily",
@@ -533,7 +567,8 @@
       "Paul Graham",
       "Psyche",
       "Paul Graham",
-      "Psyche"
+      "Psyche",
+      "Aeon"
     ],
     "Screenplay": [
       "IMSDb",
@@ -550,7 +585,8 @@
       "Daily Script",
       "Script Slug",
       "Script Slug",
-      "IMSDb"
+      "IMSDb",
+      "Script Slug"
     ]
   },
   "message_history": [
@@ -613,7 +649,11 @@
     {
       "message": "One more brick in the wall of your imagination.",
       "date": "2026-12-10"
+    },
+    {
+      "message": "You're building a library in your head, one night at a time.",
+      "date": "2026-12-11"
     }
   ],
-  "scheduled_for": "2026-12-10T17:30-06:00"
+  "scheduled_for": "2026-12-11T17:30-06:00"
 }
