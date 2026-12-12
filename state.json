@@ -1,6 +1,6 @@
 {
-  "day": 16,
-  "last_run_date": "2026-12-11",
+  "day": 17,
+  "last_run_date": "2026-12-12",
   "used_pieces": [
     {
       "category": "Short Story",
@@ -513,6 +513,38 @@
       "url": "https://www.scriptslug.com/script/fantastic-beasts-the-secrets-of-dumbledore-2022",
       "day": 16,
       "date": "2026-12-11"
+    },
+    {
+      "category": "Short Story",
+      "service": "The Dark",
+      "title": "The Cephalophore",
+      "url": "https://www.thedarkmagazine.com/the-cephalophore/",
+      "day": 17,
+      "date": "2026-12-12"
+    },
+    {
+      "category": "Poem",
+      "service": "Poets.org",
+      "title": "A Serenade",
+      "url": "https://poets.org/poem/serenade-0",
+      "day": 17,
+      "date": "2026-12-12"
+    },
+    {
+      "category": "Essay",
+      "service": "Paul Graham",
+      "title": "Organic Startup Ideas",
+      "url": "http://www.paulgraham.com/organic.html",
+      "day": 17,
+      "date": "2026-12-12"
+    },
+    {
+      "category": "Screenplay",
+      "service": "IMSDb",
+      "title": "Star Wars: Attack of the Clones",
+      "url": "https://imsdb.com/Movie%20Scripts/Star%20Wars:%20Attack%20of%20the%20Clones%20Script.html",
+      "day": 17,
+      "date": "2026-12-12"
     }
   ],
   "service_history": {
@@ -532,7 +564,8 @@
       "Uncanny Magazine",
       "Uncanny Magazine",
       "Strange Horizons",
-      "Uncanny Magazine"
+      "Uncanny Magazine",
+      "The Dark"
     ],
     "Poem": [
       "Strange Horizons Poetry",
@@ -550,7 +583,8 @@
       "Poetry Daily",
       "Strange Horizons Poetry",
       "Strange Horizons Poetry",
-      "Poetry Daily"
+      "Poetry Daily",
+      "Poets.org"
     ],
     "Essay": [
       "Arts & Letters Daily",
@@ -568,7 +602,8 @@
       "Psyche",
       "Paul Graham",
       "Psyche",
-      "Aeon"
+      "Aeon",
+      "Paul Graham"
     ],
     "Screenplay": [
       "IMSDb",
@@ -586,7 +621,8 @@
       "Script Slug",
       "Script Slug",
       "IMSDb",
-      "Script Slug"
+      "Script Slug",
+      "IMSDb"
     ]
   },
   "message_history": [
@@ -653,7 +689,11 @@
     {
       "message": "You're building a library in your head, one night at a time.",
       "date": "2026-12-11"
+    },
+    {
+      "message": "Tonight's assignment, should you choose to accept it:",
+      "date": "2026-12-12"
     }
   ],
-  "scheduled_for": "2026-12-11T17:30-06:00"
+  "scheduled_for": "2026-12-12T17:30-06:00"
 }
